@@ -1,0 +1,29 @@
+import React from "react";
+import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import BlogPostPage from "./pages/BlogPostPage";
+import AdminLoginPage from "./pages/AdminLoginPage";
+import AdminDashboardPage from "./pages/AdminDashboardPage";
+import AdminBlogEditorPage from "./pages/AdminBlogEditorPage";
+import AdminImportPage from "./pages/AdminImportPage";
+
+function App() {
+  return (
+    <div className="App">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/post/:slug" element={<BlogPostPage />} />
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/new" element={<AdminBlogEditorPage mode="new" />} />
+          <Route path="/admin/edit/:id" element={<AdminBlogEditorPage mode="edit" />} />
+          <Route path="/admin/import" element={<AdminImportPage />} />
+        </Routes>
+      </BrowserRouter>
+    </div>
+  );
+}
+
+export default App;
