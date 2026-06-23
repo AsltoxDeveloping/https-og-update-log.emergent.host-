@@ -85,12 +85,9 @@ export default function HomePage() {
 
               {/* Right: content */}
               <div>
-                <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-                  <span>Latest Dev Blog</span>
-                  <span className="bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 px-2.5 py-1 rounded-full normal-case tracking-normal">
-                    {latest.game_name}
-                  </span>
-                </div>
+                <span className="inline-flex items-center gap-1.5 bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 text-xs font-bold px-2.5 py-1 rounded-full">
+                  {latest.game_name}
+                </span>
                 <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-black text-zinc-900 dark:text-white leading-[1.05] tracking-tight">
                   {latest.title}
                 </h1>

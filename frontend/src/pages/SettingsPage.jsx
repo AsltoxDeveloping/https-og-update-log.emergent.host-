@@ -1,11 +1,14 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useTheme } from "../contexts/ThemeContext";
-import { Sun, Moon, Check } from "lucide-react";
+import { Sun, Moon, Check, Lock, LogOut, ArrowRight } from "lucide-react";
+import { isLoggedIn, logout } from "../lib/api";
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
+  const loggedIn = isLoggedIn();
 
   const options = [
     { id: "light", label: "Light Mode", desc: "Bright, classic look", icon: Sun },
@@ -59,6 +62,38 @@ export default function SettingsPage() {
                 </button>
               );
             })}
+          </div>
+        </section>
+
+        <section className="mt-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-orange-500">Admin Panel</h2>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Manage blog posts, import updates from URLs, and configure the site.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {loggedIn ? (
+              <>
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm px-4 py-2.5 rounded-lg shadow-sm transition-colors"
+                >
+                  <Lock className="w-4 h-4" /> Open Admin Dashboard <ArrowRight className="w-4 h-4" />
+                </Link>
+                <button
+                  onClick={() => { logout(); window.location.reload(); }}
+                  className="inline-flex items-center gap-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-red-300 text-zinc-800 dark:text-zinc-200 hover:text-red-600 font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors"
+                >
+                  <LogOut className="w-4 h-4" /> Sign Out
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/admin/login"
+                className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 text-white font-bold text-sm px-4 py-2.5 rounded-lg shadow-sm transition-colors"
+              >
+                <Lock className="w-4 h-4" /> Admin Sign In
+              </Link>
+            )}
           </div>
         </section>
 

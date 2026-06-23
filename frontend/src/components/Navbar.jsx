@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Menu, X, Lock, Moon, Sun, Settings } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X, Moon, Sun, Settings } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_og-update-log/artifacts/vhgyur65_Screenshot%202026-06-20%2011.28.55%20PM.png";
@@ -15,12 +15,10 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
 
   const isActive = (link) => link.type === "route" && location.pathname === link.to;
-
   return (
     <nav className="sticky top-0 z-50 w-full bg-white/95 dark:bg-zinc-950/95 backdrop-blur border-b border-orange-100 dark:border-zinc-800 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -63,12 +61,6 @@ export default function Navbar() {
                 </a>
               );
             })}
-            <button
-              onClick={() => navigate("/admin/login")}
-              className="px-3.5 py-1.5 rounded-full text-sm font-semibold text-zinc-600 dark:text-zinc-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors inline-flex items-center gap-1"
-            >
-              <Lock className="w-3.5 h-3.5" /> Admin
-            </button>
           </div>
 
           {/* Right: icon buttons */}
@@ -117,12 +109,6 @@ export default function Navbar() {
               )
             )}
             <Link to="/settings" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-orange-50 dark:hover:bg-zinc-800">Settings</Link>
-            <button
-              onClick={() => { setOpen(false); navigate("/admin/login"); }}
-              className="px-3 py-2 rounded-md text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-orange-50 dark:hover:bg-zinc-800 text-left"
-            >
-              Admin
-            </button>
           </div>
         )}
       </div>
