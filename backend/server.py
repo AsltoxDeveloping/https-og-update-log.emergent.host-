@@ -14,6 +14,8 @@ import uuid
 from datetime import datetime, timedelta, timezone
 import jwt
 import httpx
+import io
+from PIL import Image, ImageOps
 from bs4 import BeautifulSoup
 from slugify import slugify  # type: ignore
 
@@ -331,14 +333,80 @@ async def upload_image(file: UploadFile = File(...), user: str = Depends(verify_
     ext = os.path.splitext(file.filename or "")[1].lower()
     if ext not in ALLOWED_IMG_EXT:
         raise HTTPException(status_code=400, detail=f"Unsupported file type {ext}")
-    safe_name = f"{uuid.uuid4().hex}{ext}"
-    target = UPLOAD_DIR / safe_name
     contents = await file.read()
     if len(contents) > 15 * 1024 * 1024:
         raise HTTPException(status_code=400, detail="File too large (max 15MB)")
-    with open(target, "wb") as f:
-        f.write(contents)
-    return {"url": f"/api/uploads/{safe_name}", "filename": safe_name}
+
+    # Skip resize for SVG (vector) - just store as-is
+    if ext == ".svg":
+        safe_name = f"{uuid.uuid4().hex}.svg"
+        target = UPLOAD_DIR / safe_name
+        with open(target, "wb") as f:
+            f.write(contents)
+        return {"url": f"/api/uploads/{safe_name}", "filename": safe_name}
+
+    # Resize the image to fit the blog layout (max width 1280, preserve aspect ratio)
+    MAX_WIDTH = 1280
+    MAX_HEIGHT = 1600
+    try:
+        img = Image.open(io.BytesIO(contents))
+        # Respect EXIF orientation (phone photos)
+        img = ImageOps.exif_transpose(img)
+        is_animated = getattr(img, "is_animated", False)
+
+        # For animated GIFs, keep original to preserve animation
+        if ext == ".gif" and is_animated:
+            safe_name = f"{uuid.uuid4().hex}.gif"
+            target = UPLOAD_DIR / safe_name
+            with open(target, "wb") as f:
+                f.write(contents)
+            return {"url": f"/api/uploads/{safe_name}", "filename": safe_name}
+
+        # Convert RGBA/P -> RGB for JPEG output if needed (we'll keep format mostly)
+        out_format = (img.format or "JPEG").upper()
+        if out_format not in {"JPEG", "PNG", "WEBP", "GIF"}:
+            out_format = "JPEG"
+
+        # Resize if too large
+        if img.width > MAX_WIDTH or img.height > MAX_HEIGHT:
+            img.thumbnail((MAX_WIDTH, MAX_HEIGHT), Image.LANCZOS)
+
+        # Choose extension based on output format
+        ext_map = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "GIF": ".gif"}
+        save_ext = ext_map.get(out_format, ".jpg")
+        safe_name = f"{uuid.uuid4().hex}{save_ext}"
+        target = UPLOAD_DIR / safe_name
+
+        save_kwargs = {"optimize": True}
+        if out_format == "JPEG":
+            # Flatten transparency on white background
+            if img.mode in ("RGBA", "LA"):
+                bg = Image.new("RGB", img.size, (255, 255, 255))
+                bg.paste(img, mask=img.split()[-1])
+                img = bg
+            elif img.mode != "RGB":
+                img = img.convert("RGB")
+            save_kwargs["quality"] = 85
+            save_kwargs["progressive"] = True
+        elif out_format == "WEBP":
+            save_kwargs["quality"] = 85
+        # PNG / GIF: keep defaults
+
+        img.save(target, format=out_format, **save_kwargs)
+        return {
+            "url": f"/api/uploads/{safe_name}",
+            "filename": safe_name,
+            "width": img.width,
+            "height": img.height,
+        }
+    except Exception as e:
+        # Fallback: save original
+        logger.warning(f"Image resize failed, saving original: {e}")
+        safe_name = f"{uuid.uuid4().hex}{ext}"
+        target = UPLOAD_DIR / safe_name
+        with open(target, "wb") as f:
+            f.write(contents)
+        return {"url": f"/api/uploads/{safe_name}", "filename": safe_name}
 
 
 # ---------- Seed initial Hellish Update blog ----------
