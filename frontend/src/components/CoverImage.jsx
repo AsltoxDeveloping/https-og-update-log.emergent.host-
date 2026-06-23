@@ -26,14 +26,14 @@ export default function CoverImage({
 
   return (
     <div className={`relative ${aspect} ${rounded} ${className} overflow-hidden`}>
-      {/* Blurred background layer */}
+      {/* Blurred background layer (lighter blur for a more visible aesthetic) */}
       <div
-        className="absolute inset-0 scale-125 blur-2xl bg-center bg-cover"
+        className="absolute inset-0 scale-110 blur-lg bg-center bg-cover"
         style={{ backgroundImage: `url("${src}")` }}
         aria-hidden="true"
       />
       {/* Subtle dim overlay for contrast */}
-      <div className="absolute inset-0 bg-white/10 dark:bg-black/30" aria-hidden="true" />
+      <div className="absolute inset-0 bg-white/5 dark:bg-black/20" aria-hidden="true" />
       {/* Foreground centered image */}
       <img
         src={src}
