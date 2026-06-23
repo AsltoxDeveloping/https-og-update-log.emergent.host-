@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { login } from "../lib/api";
-import { Lock, Loader2, PawPrint } from "lucide-react";
+import { Lock, Loader2 } from "lucide-react";
+
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_og-update-log/artifacts/vhgyur65_Screenshot%202026-06-20%2011.28.55%20PM.png";
 
 export default function AdminLoginPage() {
   const navigate = useNavigate();
@@ -28,8 +30,8 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 items-center justify-center shadow-lg">
-            <PawPrint className="w-7 h-7 text-white" strokeWidth={2.5} />
+          <div className="inline-flex w-16 h-16 rounded-2xl overflow-hidden shadow-lg ring-4 ring-amber-200">
+            <img src={LOGO_URL} alt="Pet Simulator X: OG" className="w-full h-full object-cover" />
           </div>
           <h1 className="mt-4 text-2xl font-extrabold text-zinc-900">Admin Sign In</h1>
           <p className="text-sm text-zinc-500 mt-1">Pet Simulator X: OG — Update Log</p>

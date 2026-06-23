@@ -1,5 +1,7 @@
 import React from "react";
-import { PawPrint, Twitter, Youtube, MessageCircle } from "lucide-react";
+import { Twitter, Youtube, MessageCircle } from "lucide-react";
+
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_og-update-log/artifacts/vhgyur65_Screenshot%202026-06-20%2011.28.55%20PM.png";
 
 export default function Footer() {
   return (
@@ -8,8 +10,8 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-10">
           <div>
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-md">
-                <PawPrint className="w-5 h-5 text-white" strokeWidth={2.5} />
+              <div className="w-10 h-10 rounded-lg overflow-hidden shadow-md ring-2 ring-amber-200">
+                <img src={LOGO_URL} alt="Pet Simulator X: OG" className="w-full h-full object-cover" />
               </div>
               <span className="font-extrabold text-zinc-900">Pet Simulator X: OG</span>
             </div>
