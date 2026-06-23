@@ -7,19 +7,44 @@ import { ArrowRight, Loader2, MessageCircle, Youtube, Users } from "lucide-react
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_og-update-log/artifacts/vhgyur65_Screenshot%202026-06-20%2011.28.55%20PM.png";
 
+// Parse the free-form display date ("August 25, 2021", "May 2026", etc.) into a Date.
+// Falls back to created_at if parsing fails so newer posts still rank above older ones.
+function parsePostDate(blog) {
+  if (blog?.date) {
+    const t = Date.parse(blog.date);
+    if (!Number.isNaN(t)) return new Date(t);
+  }
+  if (blog?.created_at) {
+    const t = Date.parse(blog.created_at);
+    if (!Number.isNaN(t)) return new Date(t);
+  }
+  return new Date(0);
+}
+
 export default function HomePage() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     listBlogs()
-      .then((data) => setBlogs(data))
+      .then((data) => {
+        // Sort by display date (newest first), tie-break with created_at
+        const sorted = [...data].sort((a, b) => {
+          const diff = parsePostDate(b).getTime() - parsePostDate(a).getTime();
+          if (diff !== 0) return diff;
+          return (
+            new Date(b.created_at || 0).getTime() -
+            new Date(a.created_at || 0).getTime()
+          );
+        });
+        setBlogs(sorted);
+      })
       .catch((e) => console.error(e))
       .finally(() => setLoading(false));
   }, []);
 
   const latest = blogs[0];
-  const previous = blogs.slice(1, 4);
+  const previous = blogs.slice(1);
 
   return (
     <div className="min-h-screen bg-white">
