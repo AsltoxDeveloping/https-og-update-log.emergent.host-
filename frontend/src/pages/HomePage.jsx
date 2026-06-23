@@ -5,8 +5,6 @@ import Footer from "../components/Footer";
 import { listBlogs } from "../lib/api";
 import { ArrowRight, Loader2, MessageCircle, Youtube, Users } from "lucide-react";
 
-const LOGO_URL = "https://customer-assets.emergentagent.com/job_og-update-log/artifacts/vhgyur65_Screenshot%202026-06-20%2011.28.55%20PM.png";
-
 // Parse the free-form display date ("August 25, 2021", "May 2026", etc.) into a Date.
 // Falls back to created_at if parsing fails so newer posts still rank above older ones.
 function parsePostDate(blog) {
@@ -118,50 +116,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURED DETAIL CARD */}
-      {latest && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-          <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-orange-50 via-orange-50/40 to-amber-50/40 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-900 border border-orange-100 dark:border-zinc-800">
-            <div className="grid md:grid-cols-2 gap-0">
-              <div className="relative bg-gradient-to-br from-orange-100 to-amber-100 dark:from-zinc-800 dark:to-zinc-900 aspect-[4/3] md:aspect-auto md:min-h-[420px]">
-                {latest.cover_image && (
-                  <img src={latest.cover_image} alt={latest.title} className="w-full h-full object-cover" />
-                )}
-              </div>
-              <div className="p-7 md:p-10 flex flex-col justify-center">
-                <span className="inline-flex self-start bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                  {latest.game_name}
-                </span>
-                <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white leading-tight">
-                  {latest.title}
-                </h2>
-                {latest.subtitle && (
-                  <p className="mt-2 text-zinc-600 dark:text-zinc-400">{latest.subtitle}</p>
-                )}
-                <div className="mt-5 space-y-3">
-                  <FeatureChip
-                    img={latest.cover_image}
-                    title="Read the full changelog"
-                    desc="See all the new features, changes, and bug fixes in this update."
-                  />
-                  <FeatureChip
-                    img={LOGO_URL}
-                    title="Play right now"
-                    desc="Jump into PSX: OG on Roblox and try the new content yourself."
-                  />
-                </div>
-                <Link
-                  to={`/post/${latest.slug}`}
-                  className="mt-6 inline-flex self-start items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md transition-all"
-                >
-                  Read More <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* PREVIOUS UPDATES */}
       {previous.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -248,20 +202,6 @@ export default function HomePage() {
       </section>
 
       <Footer />
-    </div>
-  );
-}
-
-function FeatureChip({ img, title, desc }) {
-  return (
-    <div className="flex items-start gap-3 bg-white/80 dark:bg-zinc-800/60 backdrop-blur rounded-xl p-3 border border-orange-100 dark:border-zinc-700">
-      <div className="w-14 h-14 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-orange-100 to-amber-100 dark:from-zinc-800 dark:to-zinc-900">
-        {img && <img src={img} alt="" className="w-full h-full object-cover" />}
-      </div>
-      <div className="min-w-0">
-        <div className="font-bold text-zinc-900 dark:text-white text-sm">{title}</div>
-        <div className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mt-0.5">{desc}</div>
-      </div>
     </div>
   );
 }
