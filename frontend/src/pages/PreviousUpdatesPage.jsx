@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import CoverImage from "../components/CoverImage";
 import { listBlogs } from "../lib/api";
 import { Loader2, ArrowLeft } from "lucide-react";
 
@@ -76,19 +77,14 @@ export default function PreviousUpdatesPage() {
                 to={`/post/${b.slug}`}
                 className="group block bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-100 dark:border-zinc-800 hover:border-orange-200 dark:hover:border-orange-700 shadow-sm hover:shadow-lg transition-all overflow-hidden"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-gradient-to-br from-orange-100 to-amber-100 dark:from-zinc-800 dark:to-zinc-900">
-                  {b.cover_image ? (
-                    <img
-                      src={b.cover_image}
-                      alt={b.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-orange-600 font-bold text-xl">PSX:OG</div>
-                  )}
-                </div>
+                <CoverImage
+                  src={b.cover_image}
+                  alt={b.title}
+                  aspect="aspect-[16/10]"
+                  padding="p-5 sm:p-6"
+                />
                 <div className="p-5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
                       {b.game_name}
                     </span>

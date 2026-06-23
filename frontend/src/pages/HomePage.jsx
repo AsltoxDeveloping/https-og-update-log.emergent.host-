@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { listBlogs } from "../lib/api";
 import { ArrowRight, Loader2, MessageCircle, Youtube, Users } from "lucide-react";
+import CoverImage from "../components/CoverImage";
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_og-update-log/artifacts/vhgyur65_Screenshot%202026-06-20%2011.28.55%20PM.png";
 
@@ -51,7 +52,7 @@ export default function HomePage() {
       <Navbar />
 
       {/* FEATURED LATEST UPDATE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 md:pt-14">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 md:pt-14">
         {loading ? (
           <div className="flex items-center justify-center py-24 text-zinc-400">
             <Loader2 className="w-6 h-6 animate-spin" />
@@ -61,27 +62,23 @@ export default function HomePage() {
         ) : (
           <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-orange-50 via-orange-50/40 to-amber-50/40 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-900 border border-orange-100 dark:border-zinc-800">
             <div className="grid md:grid-cols-2 gap-0">
-              <Link
-                to={`/post/${latest.slug}`}
-                className="relative group bg-gradient-to-br from-orange-100 to-amber-100 dark:from-zinc-800 dark:to-zinc-900 aspect-[4/3] md:aspect-auto md:min-h-[420px] overflow-hidden"
-              >
-                {latest.cover_image && (
-                  <img
-                    src={latest.cover_image}
-                    alt={latest.title}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                )}
+              <Link to={`/post/${latest.slug}`} className="block group">
+                <CoverImage
+                  src={latest.cover_image}
+                  alt={latest.title}
+                  aspect="aspect-[4/3] md:aspect-auto md:min-h-[420px] md:h-full"
+                  padding="p-6 sm:p-8 md:p-10"
+                />
               </Link>
-              <div className="p-7 md:p-10 flex flex-col justify-center">
+              <div className="p-5 sm:p-7 md:p-10 flex flex-col justify-center">
                 <span className="inline-flex self-start bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
                   {latest.game_name}
                 </span>
-                <h1 className="mt-3 text-3xl md:text-4xl font-extrabold text-zinc-900 dark:text-white leading-tight">
+                <h1 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-900 dark:text-white leading-tight">
                   {latest.title}
                 </h1>
                 {latest.subtitle && (
-                  <p className="mt-2 text-zinc-600 dark:text-zinc-400">{latest.subtitle}</p>
+                  <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">{latest.subtitle}</p>
                 )}
                 <div className="mt-5 space-y-3">
                   <FeatureChip
@@ -110,35 +107,39 @@ export default function HomePage() {
       {/* PREVIOUS UPDATES */}
       {previous.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-orange-600 mb-5">
-            Previous Updates
-          </h3>
+          <div className="flex items-end justify-between mb-5">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
+              Previous Updates
+            </h3>
+            <Link to="/previous" className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-orange-600 inline-flex items-center gap-1">
+              View all <ArrowRight className="w-3 h-3" />
+            </Link>
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {previous.map((b) => (
+            {previous.slice(0, 3).map((b) => (
               <Link
                 key={b.id}
                 to={`/post/${b.slug}`}
-                className="group block bg-white rounded-2xl border border-zinc-100 hover:border-orange-200 shadow-sm hover:shadow-lg transition-all overflow-hidden"
+                className="group block bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-100 dark:border-zinc-800 hover:border-orange-200 dark:hover:border-orange-700 shadow-sm hover:shadow-lg transition-all overflow-hidden"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-gradient-to-br from-orange-100 to-amber-100">
-                  {b.cover_image ? (
-                    <img src={b.cover_image} alt={b.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-orange-600 font-bold text-xl">PSX:OG</div>
-                  )}
-                </div>
+                <CoverImage
+                  src={b.cover_image}
+                  alt={b.title}
+                  aspect="aspect-[16/10]"
+                  padding="p-5 sm:p-6"
+                />
                 <div className="p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex bg-orange-100 text-orange-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
                       {b.game_name}
                     </span>
-                    <span className="text-xs text-zinc-500">{b.date}</span>
+                    <span className="text-xs text-zinc-500 dark:text-zinc-400">{b.date}</span>
                   </div>
-                  <h4 className="mt-3 text-lg font-extrabold text-zinc-900 group-hover:text-orange-600 transition-colors leading-snug">
+                  <h4 className="mt-3 text-lg font-extrabold text-zinc-900 dark:text-white group-hover:text-orange-600 transition-colors leading-snug">
                     {b.title}
                   </h4>
                   {b.subtitle && (
-                    <p className="mt-1.5 text-sm text-zinc-600 line-clamp-2">{b.subtitle}</p>
+                    <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">{b.subtitle}</p>
                   )}
                 </div>
               </Link>

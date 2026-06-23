@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import { getBlog, listBlogs } from "../lib/api";
 import { Calendar, ArrowLeft, Loader2, ExternalLink } from "lucide-react";
 import DOMPurify from "dompurify";
+import CoverImage from "../components/CoverImage";
 
 export default function BlogPostPage() {
   const { slug } = useParams();
@@ -76,7 +77,12 @@ export default function BlogPostPage() {
 
         {blog.cover_image && (
           <div className="mt-8 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-sm">
-            <img src={blog.cover_image} alt={blog.title} className="w-full h-auto" />
+            <CoverImage
+              src={blog.cover_image}
+              alt={blog.title}
+              aspect="aspect-[16/10]"
+              padding="p-6 sm:p-10"
+            />
           </div>
         )}
 
