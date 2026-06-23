@@ -30,7 +30,7 @@ export default function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-900 mb-3">Community</h4>
             <div className="flex items-center gap-3">
-              <a href="#" className="w-10 h-10 rounded-full bg-white border border-zinc-200 hover:border-amber-400 hover:bg-amber-50 flex items-center justify-center transition-colors"><MessageCircle className="w-4 h-4 text-zinc-700" /></a>
+              <a href="https://discord.gg/5fxkJDSv5" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white border border-zinc-200 hover:border-amber-400 hover:bg-amber-50 flex items-center justify-center transition-colors" title="Join our Discord"><MessageCircle className="w-4 h-4 text-zinc-700" /></a>
               <a href="#" className="w-10 h-10 rounded-full bg-white border border-zinc-200 hover:border-amber-400 hover:bg-amber-50 flex items-center justify-center transition-colors"><Twitter className="w-4 h-4 text-zinc-700" /></a>
               <a href="#" className="w-10 h-10 rounded-full bg-white border border-zinc-200 hover:border-amber-400 hover:bg-amber-50 flex items-center justify-center transition-colors"><Youtube className="w-4 h-4 text-zinc-700" /></a>
             </div>

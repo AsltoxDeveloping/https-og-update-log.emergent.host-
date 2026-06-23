@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Depends, status
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, status, UploadFile, File
+from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
@@ -316,6 +317,28 @@ async def preview_import(req: ImportRequest, user: str = Depends(verify_admin)):
         return data
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Failed to fetch URL: {e}")
+
+
+# ---------- Image Upload ----------
+UPLOAD_DIR = ROOT_DIR / "uploads"
+UPLOAD_DIR.mkdir(exist_ok=True)
+
+ALLOWED_IMG_EXT = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"}
+
+
+@api_router.post("/admin/upload-image")
+async def upload_image(file: UploadFile = File(...), user: str = Depends(verify_admin)):
+    ext = os.path.splitext(file.filename or "")[1].lower()
+    if ext not in ALLOWED_IMG_EXT:
+        raise HTTPException(status_code=400, detail=f"Unsupported file type {ext}")
+    safe_name = f"{uuid.uuid4().hex}{ext}"
+    target = UPLOAD_DIR / safe_name
+    contents = await file.read()
+    if len(contents) > 15 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="File too large (max 15MB)")
+    with open(target, "wb") as f:
+        f.write(contents)
+    return {"url": f"/api/uploads/{safe_name}", "filename": safe_name}
 
 
 # ---------- Seed initial Hellish Update blog ----------

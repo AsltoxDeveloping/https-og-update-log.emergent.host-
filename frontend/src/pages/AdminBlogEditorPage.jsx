@@ -1,22 +1,20 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import ReactQuill from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
-import { getBlog, createBlog, updateBlog, verifyToken } from "../lib/api";
-import { ArrowLeft, Save, Loader2, Eye } from "lucide-react";
+import { getBlog, createBlog, updateBlog, verifyToken, uploadImage } from "../lib/api";
+import { ArrowLeft, Save, Loader2, Eye, Upload, ImageIcon } from "lucide-react";
 
-const quillModules = {
-  toolbar: [
-    [{ header: [1, 2, 3, false] }],
-    ["bold", "italic", "underline", "strike"],
-    [{ color: [] }, { background: [] }],
-    [{ list: "ordered" }, { list: "bullet" }],
-    ["blockquote", "code-block"],
-    ["link", "image", "video"],
-    [{ align: [] }],
-    ["clean"],
-  ],
-};
+const baseToolbar = [
+  [{ header: [1, 2, 3, false] }],
+  ["bold", "italic", "underline", "strike"],
+  [{ color: [] }, { background: [] }],
+  [{ list: "ordered" }, { list: "bullet" }],
+  ["blockquote", "code-block"],
+  ["link", "image", "video"],
+  [{ align: [] }],
+  ["clean"],
+];
 
 export default function AdminBlogEditorPage({ mode }) {
   const navigate = useNavigate();
@@ -24,6 +22,7 @@ export default function AdminBlogEditorPage({ mode }) {
   const isEdit = mode === "edit";
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({
     title: "",
@@ -36,6 +35,39 @@ export default function AdminBlogEditorPage({ mode }) {
   });
   const [showPreview, setShowPreview] = useState(false);
   const quillRef = useRef(null);
+  const coverInputRef = useRef(null);
+
+  // Custom image handler: opens file picker, uploads, inserts URL into editor
+  const imageHandler = () => {
+    const input = document.createElement("input");
+    input.setAttribute("type", "file");
+    input.setAttribute("accept", "image/*");
+    input.click();
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      try {
+        const url = await uploadImage(file);
+        const editor = quillRef.current?.getEditor();
+        if (!editor) return;
+        const range = editor.getSelection(true);
+        editor.insertEmbed(range.index, "image", url, "user");
+        editor.setSelection(range.index + 1);
+      } catch (e) {
+        alert("Failed to upload image: " + (e?.response?.data?.detail || e.message));
+      }
+    };
+  };
+
+  const quillModules = useMemo(
+    () => ({
+      toolbar: {
+        container: baseToolbar,
+        handlers: { image: imageHandler },
+      },
+    }),
+    []
+  );
 
   useEffect(() => {
     verifyToken().then((ok) => {
@@ -182,14 +214,45 @@ export default function AdminBlogEditorPage({ mode }) {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">Cover Image URL</label>
-                <input
-                  type="url"
-                  value={form.cover_image}
-                  onChange={(e) => handleChange("cover_image", e.target.value)}
-                  className="mt-1.5 w-full border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
-                  placeholder="https://..."
-                />
+                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">Cover Image</label>
+                <div className="mt-1.5 flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    value={form.cover_image}
+                    onChange={(e) => handleChange("cover_image", e.target.value)}
+                    className="flex-1 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                    placeholder="Paste an image URL or upload a file →"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => coverInputRef.current?.click()}
+                    disabled={uploadingCover}
+                    className="inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm px-4 py-2.5 rounded-lg whitespace-nowrap disabled:opacity-60"
+                  >
+                    {uploadingCover ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                    Upload File
+                  </button>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    ref={coverInputRef}
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setUploadingCover(true);
+                      try {
+                        const url = await uploadImage(file);
+                        handleChange("cover_image", url);
+                      } catch (err) {
+                        alert("Upload failed: " + (err?.response?.data?.detail || err.message));
+                      } finally {
+                        setUploadingCover(false);
+                        e.target.value = "";
+                      }
+                    }}
+                  />
+                </div>
                 {form.cover_image && (
                   <img src={form.cover_image} alt="cover preview" className="mt-2 max-h-40 rounded-md border border-zinc-200" />
                 )}
@@ -207,7 +270,10 @@ export default function AdminBlogEditorPage({ mode }) {
             </div>
 
             <div className="bg-white border border-zinc-200 rounded-xl p-6">
-              <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Content</label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">Content</label>
+                <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500"><ImageIcon className="w-3 h-3" /> Click the image icon in the toolbar to upload</span>
+              </div>
               <div className="editor-wrapper">
                 <ReactQuill
                   ref={quillRef}

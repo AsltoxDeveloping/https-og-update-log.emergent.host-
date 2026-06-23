@@ -42,3 +42,13 @@ export const updateBlog = async (id, payload) => (await api.put(`/blogs/${id}`, 
 export const deleteBlog = async (id) => (await api.delete(`/blogs/${id}`)).data;
 export const previewImport = async (url) => (await api.post("/admin/preview-import", { url })).data;
 export const importBlog = async (url) => (await api.post("/admin/import", { url })).data;
+
+export const uploadImage = async (file) => {
+  const form = new FormData();
+  form.append("file", file);
+  const { data } = await api.post("/admin/upload-image", form, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  // Return absolute URL
+  return `${process.env.REACT_APP_BACKEND_URL}${data.url}`;
+};
