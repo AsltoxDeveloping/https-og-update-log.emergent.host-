@@ -3,7 +3,15 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import ReactQuill from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
 import { getBlog, createBlog, updateBlog, verifyToken, uploadImage } from "../lib/api";
-import { ArrowLeft, Save, Loader2, Eye, Upload, ImageIcon } from "lucide-react";
+import { ArrowLeft, Save, Loader2, Eye, Upload, ImageIcon, Calendar as CalendarIcon } from "lucide-react";
+import { Calendar } from "../components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "../components/ui/popover";
+
+function formatDateDisplay(d) {
+  if (!d) return "";
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+}
 
 const baseToolbar = [
   [{ header: [1, 2, 3, false] }],
@@ -194,13 +202,34 @@ export default function AdminBlogEditorPage({ mode }) {
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">Display Date</label>
-                  <input
-                    type="text"
-                    value={form.date}
-                    onChange={(e) => handleChange("date", e.target.value)}
-                    className="mt-1.5 w-full border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
-                    placeholder="August 25, 2021"
-                  />
+                  <div className="mt-1.5 flex gap-2">
+                    <input
+                      type="text"
+                      value={form.date}
+                      onChange={(e) => handleChange("date", e.target.value)}
+                      className="flex-1 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                      placeholder="August 25, 2021"
+                    />
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <button
+                          type="button"
+                          className="inline-flex items-center gap-1.5 bg-white border border-zinc-200 hover:border-amber-400 text-zinc-800 font-semibold text-sm px-3 py-2.5 rounded-lg whitespace-nowrap"
+                          title="Pick a date"
+                        >
+                          <CalendarIcon className="w-4 h-4" />
+                        </button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="end">
+                        <Calendar
+                          mode="single"
+                          onSelect={(d) => d && handleChange("date", formatDateDisplay(d))}
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+                  <p className="mt-1 text-[11px] text-zinc-500">Type any text or pick from calendar.</p>
                 </div>
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">Slug (URL)</label>
