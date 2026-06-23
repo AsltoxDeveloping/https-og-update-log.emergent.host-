@@ -40,7 +40,7 @@ export default function HomePage() {
             <a href="#latest" className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm px-5 py-3 rounded-lg transition-colors">
               <PawPrint className="w-4 h-4" /> Browse Updates
             </a>
-            <a href="https://www.roblox.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white border border-zinc-200 hover:border-amber-400 hover:text-amber-600 font-bold text-sm px-5 py-3 rounded-lg transition-all">
+            <a href="https://www.roblox.com/games/105001656332022/PSX-OG#!/about" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white border border-zinc-200 hover:border-amber-400 hover:text-amber-600 font-bold text-sm px-5 py-3 rounded-lg transition-all">
               Play Now
             </a>
           </div>

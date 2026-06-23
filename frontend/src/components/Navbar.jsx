@@ -24,7 +24,7 @@ export default function Navbar() {
 
           <div className="hidden md:flex items-center gap-7">
             <Link to="/" className="text-sm font-semibold text-zinc-700 hover:text-amber-600 transition-colors">Blog</Link>
-            <a href="https://www.roblox.com" target="_blank" rel="noreferrer" className="text-sm font-semibold text-zinc-700 hover:text-amber-600 transition-colors">Play</a>
+            <a href="https://www.roblox.com/games/105001656332022/PSX-OG#!/about" target="_blank" rel="noreferrer" className="text-sm font-semibold text-zinc-700 hover:text-amber-600 transition-colors">Play</a>
             <a href="https://discord.gg/5fxkJDSv5" target="_blank" rel="noreferrer" className="text-sm font-semibold text-zinc-700 hover:text-amber-600 transition-colors">Discord</a>
             <button
               onClick={() => navigate("/admin/login")}
@@ -41,7 +41,7 @@ export default function Navbar() {
         {open && (
           <div className="md:hidden pb-4 flex flex-col gap-3 border-t border-amber-100 pt-3">
             <Link to="/" onClick={() => setOpen(false)} className="text-sm font-semibold text-zinc-700">Blog</Link>
-            <a href="https://www.roblox.com" className="text-sm font-semibold text-zinc-700">Play</a>
+            <a href="https://www.roblox.com/games/105001656332022/PSX-OG#!/about" target="_blank" rel="noreferrer" className="text-sm font-semibold text-zinc-700">Play</a>
             <a href="https://discord.gg/5fxkJDSv5" target="_blank" rel="noreferrer" className="text-sm font-semibold text-zinc-700">Discord</a>
             <button onClick={() => { setOpen(false); navigate("/admin/login"); }} className="text-left text-sm font-semibold text-zinc-700">Admin</button>
           </div>
