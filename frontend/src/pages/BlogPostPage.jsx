@@ -50,32 +50,32 @@ export default function BlogPostPage() {
   const safeHtml = DOMPurify.sanitize(blog.content_html, { ADD_ATTR: ["target"] });
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-zinc-950 transition-colors">
       <Navbar />
 
       <article className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-500 hover:text-amber-600 transition-colors">
+        <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-500 dark:text-zinc-400 hover:text-amber-600 transition-colors">
           <ArrowLeft className="w-4 h-4" /> All Updates
         </Link>
 
         <div className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
-          <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-700 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 bg-amber-100 dark:bg-orange-500/20 text-amber-700 dark:text-orange-300 px-3 py-1 rounded-full">
             🐾 {blog.game_name}
           </span>
-          <span className="flex items-center gap-1 text-zinc-500 normal-case tracking-normal">
+          <span className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400 normal-case tracking-normal">
             <Calendar className="w-3.5 h-3.5" /> {blog.date}
           </span>
         </div>
 
-        <h1 className="mt-4 text-4xl sm:text-5xl font-black text-zinc-900 leading-[1.1] tracking-tight">
+        <h1 className="mt-4 text-4xl sm:text-5xl font-black text-zinc-900 dark:text-white leading-[1.1] tracking-tight">
           {blog.title}
         </h1>
         {blog.subtitle && (
-          <p className="mt-3 text-lg text-zinc-600 leading-relaxed">{blog.subtitle}</p>
+          <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">{blog.subtitle}</p>
         )}
 
         {blog.cover_image && (
-          <div className="mt-8 rounded-2xl overflow-hidden border border-zinc-200 shadow-sm">
+          <div className="mt-8 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-sm">
             <img src={blog.cover_image} alt={blog.title} className="w-full h-auto" />
           </div>
         )}
@@ -99,17 +99,17 @@ export default function BlogPostPage() {
 
       {related.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-          <div className="border-t border-zinc-200 pt-12">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-5">Latest Blogs</h3>
+          <div className="border-t border-zinc-200 dark:border-zinc-800 pt-12">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-5">Latest Blogs</h3>
             <div className="grid sm:grid-cols-3 gap-5">
               {related.map((b) => (
-                <Link key={b.id} to={`/post/${b.slug}`} className="group flex gap-4 p-3 rounded-xl hover:bg-amber-50 border border-transparent hover:border-amber-200 transition-colors">
-                  <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-amber-100 to-orange-100">
+                <Link key={b.id} to={`/post/${b.slug}`} className="group flex gap-4 p-3 rounded-xl hover:bg-amber-50 dark:hover:bg-zinc-900 border border-transparent hover:border-amber-200 dark:hover:border-zinc-800 transition-colors">
+                  <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-amber-100 to-orange-100 dark:from-zinc-800 dark:to-zinc-900">
                     {b.cover_image && <img src={b.cover_image} alt={b.title} className="w-full h-full object-cover" />}
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600">{b.game_name} · {b.date}</div>
-                    <div className="mt-1 font-bold text-sm text-zinc-900 line-clamp-2 group-hover:text-amber-700">{b.title}</div>
+                    <div className="mt-1 font-bold text-sm text-zinc-900 dark:text-white line-clamp-2 group-hover:text-amber-700">{b.title}</div>
                   </div>
                 </Link>
               ))}

@@ -10,6 +10,14 @@ body {
         sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff;
+    color: #18181b;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+    background-color: #09090b;
+    color: #fafafa;
 }
 
 code {

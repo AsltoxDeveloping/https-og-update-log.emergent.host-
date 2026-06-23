@@ -47,13 +47,13 @@ export default function HomePage() {
   const previous = blogs.slice(1);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-zinc-950 transition-colors">
       <Navbar />
 
       {/* HERO SECTION */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-orange-200/60 via-white to-orange-200/60" />
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(251,146,60,0.25),transparent_50%),radial-gradient(ellipse_at_top_right,rgba(251,146,60,0.25),transparent_50%)]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-orange-200/60 via-white to-orange-200/60 dark:from-orange-900/30 dark:via-zinc-950 dark:to-orange-900/30" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(251,146,60,0.25),transparent_50%),radial-gradient(ellipse_at_top_right,rgba(251,146,60,0.25),transparent_50%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(251,146,60,0.18),transparent_50%),radial-gradient(ellipse_at_top_right,rgba(251,146,60,0.18),transparent_50%)]" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20">
           {loading ? (
@@ -85,17 +85,17 @@ export default function HomePage() {
 
               {/* Right: content */}
               <div>
-                <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
+                <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
                   <span>Latest Dev Blog</span>
-                  <span className="bg-orange-100 text-orange-700 px-2.5 py-1 rounded-full normal-case tracking-normal">
+                  <span className="bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 px-2.5 py-1 rounded-full normal-case tracking-normal">
                     {latest.game_name}
                   </span>
                 </div>
-                <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-black text-zinc-900 leading-[1.05] tracking-tight">
+                <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-black text-zinc-900 dark:text-white leading-[1.05] tracking-tight">
                   {latest.title}
                 </h1>
                 {latest.subtitle && (
-                  <p className="mt-4 text-lg text-zinc-600 leading-relaxed max-w-xl">
+                  <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
                     {latest.subtitle}
                   </p>
                 )}
@@ -110,7 +110,7 @@ export default function HomePage() {
                     href="https://www.roblox.com/games/105001656332022/PSX-OG#!/about"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 bg-white border border-zinc-200 hover:border-orange-400 hover:text-orange-600 text-zinc-800 font-bold text-sm px-5 py-3 rounded-full transition-all"
+                    className="inline-flex items-center gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:border-orange-400 hover:text-orange-600 text-zinc-800 dark:text-zinc-200 font-bold text-sm px-5 py-3 rounded-full transition-all"
                   >
                     PSX: OG! | Play on Roblox
                   </a>
@@ -124,22 +124,22 @@ export default function HomePage() {
       {/* FEATURED DETAIL CARD */}
       {latest && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-          <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-orange-50 via-orange-50/40 to-amber-50/40 border border-orange-100">
+          <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-orange-50 via-orange-50/40 to-amber-50/40 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-900 border border-orange-100 dark:border-zinc-800">
             <div className="grid md:grid-cols-2 gap-0">
-              <div className="relative bg-gradient-to-br from-orange-100 to-amber-100 aspect-[4/3] md:aspect-auto md:min-h-[420px]">
+              <div className="relative bg-gradient-to-br from-orange-100 to-amber-100 dark:from-zinc-800 dark:to-zinc-900 aspect-[4/3] md:aspect-auto md:min-h-[420px]">
                 {latest.cover_image && (
                   <img src={latest.cover_image} alt={latest.title} className="w-full h-full object-cover" />
                 )}
               </div>
               <div className="p-7 md:p-10 flex flex-col justify-center">
-                <span className="inline-flex self-start bg-orange-100 text-orange-700 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                <span className="inline-flex self-start bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
                   {latest.game_name}
                 </span>
-                <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-zinc-900 leading-tight">
+                <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white leading-tight">
                   {latest.title}
                 </h2>
                 {latest.subtitle && (
-                  <p className="mt-2 text-zinc-600">{latest.subtitle}</p>
+                  <p className="mt-2 text-zinc-600 dark:text-zinc-400">{latest.subtitle}</p>
                 )}
                 <div className="mt-5 space-y-3">
                   <FeatureChip
@@ -257,13 +257,13 @@ export default function HomePage() {
 
 function FeatureChip({ img, title, desc }) {
   return (
-    <div className="flex items-start gap-3 bg-white/80 backdrop-blur rounded-xl p-3 border border-orange-100">
-      <div className="w-14 h-14 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-orange-100 to-amber-100">
+    <div className="flex items-start gap-3 bg-white/80 dark:bg-zinc-800/60 backdrop-blur rounded-xl p-3 border border-orange-100 dark:border-zinc-700">
+      <div className="w-14 h-14 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-orange-100 to-amber-100 dark:from-zinc-800 dark:to-zinc-900">
         {img && <img src={img} alt="" className="w-full h-full object-cover" />}
       </div>
       <div className="min-w-0">
-        <div className="font-bold text-zinc-900 text-sm">{title}</div>
-        <div className="text-xs text-zinc-600 leading-relaxed mt-0.5">{desc}</div>
+        <div className="font-bold text-zinc-900 dark:text-white text-sm">{title}</div>
+        <div className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mt-0.5">{desc}</div>
       </div>
     </div>
   );
@@ -271,9 +271,9 @@ function FeatureChip({ img, title, desc }) {
 
 function StatCard({ value, label }) {
   return (
-    <div className="bg-white rounded-2xl border border-orange-100 shadow-sm py-9 px-6">
+    <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-orange-100 dark:border-zinc-800 shadow-sm py-9 px-6">
       <div className="text-4xl sm:text-5xl font-black text-orange-500">{value}</div>
-      <div className="mt-1 text-sm text-zinc-600">{label}</div>
+      <div className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{label}</div>
     </div>
   );
 }
