@@ -28,7 +28,7 @@ export default function CoverImage({
     <div className={`relative ${aspect} ${rounded} ${className} overflow-hidden`}>
       {/* Blurred background layer (lighter blur for a more visible aesthetic) */}
       <div
-        className="absolute inset-0 scale-110 blur-lg bg-center bg-cover"
+        className="absolute inset-0 scale-125 blur-lg bg-center bg-cover"
         style={{ backgroundImage: `url("${src}")` }}
         aria-hidden="true"
       />

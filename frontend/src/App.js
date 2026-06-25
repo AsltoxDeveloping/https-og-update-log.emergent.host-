@@ -7,6 +7,7 @@ import AdminLoginPage from "./pages/AdminLoginPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import AdminBlogEditorPage from "./pages/AdminBlogEditorPage";
 import AdminImportPage from "./pages/AdminImportPage";
+import AdminCountdownPage from "./pages/AdminCountdownPage";
 import SettingsPage from "./pages/SettingsPage";
 import PreviousUpdatesPage from "./pages/PreviousUpdatesPage";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -26,6 +27,7 @@ function App() {
             <Route path="/admin/new" element={<AdminBlogEditorPage mode="new" />} />
             <Route path="/admin/edit/:id" element={<AdminBlogEditorPage mode="edit" />} />
             <Route path="/admin/import" element={<AdminImportPage />} />
+            <Route path="/admin/countdown" element={<AdminCountdownPage />} />
           </Routes>
         </BrowserRouter>
       </ThemeProvider>

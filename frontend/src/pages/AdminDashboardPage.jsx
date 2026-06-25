@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { listBlogs, deleteBlog, logout, verifyToken } from "../lib/api";
-import { Plus, Pencil, Trash2, LogOut, Link2, ExternalLink, Loader2 } from "lucide-react";
+import { Plus, Pencil, Trash2, LogOut, Link2, ExternalLink, Loader2, Clock } from "lucide-react";
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_og-update-log/artifacts/vhgyur65_Screenshot%202026-06-20%2011.28.55%20PM.png";
 
@@ -73,7 +73,10 @@ export default function AdminDashboardPage() {
             <h1 className="text-2xl font-extrabold text-zinc-900">Blog Posts</h1>
             <p className="text-sm text-zinc-500 mt-1">Manage all your update logs from here.</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link to="/admin/countdown" className="inline-flex items-center gap-1.5 bg-white border border-zinc-200 hover:border-orange-400 text-zinc-800 font-semibold text-sm px-3 py-2.5 rounded-lg">
+              <Clock className="w-4 h-4" /> Countdown
+            </Link>
             <Link to="/admin/import" className="inline-flex items-center gap-1.5 bg-white border border-zinc-200 hover:border-amber-400 text-zinc-800 font-semibold text-sm px-3 py-2.5 rounded-lg">
               <Link2 className="w-4 h-4" /> Import from URL
             </Link>

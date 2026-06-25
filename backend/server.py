@@ -79,6 +79,13 @@ class ImportRequest(BaseModel):
     url: str
 
 
+class CountdownConfig(BaseModel):
+    title: str = "Next Update"
+    subtitle: str = ""
+    target_iso: str = ""  # ISO datetime string for the target time
+    enabled: bool = True
+
+
 # ---------- Auth ----------
 def create_token(username: str) -> str:
     payload = {
@@ -129,6 +136,33 @@ async def unique_slug(base_slug: str, exclude_id: Optional[str] = None) -> str:
 @api_router.get("/")
 async def root():
     return {"message": "Pet Simulator X: OG Blog API"}
+
+
+# ---------- Countdown ----------
+COUNTDOWN_DOC_ID = "countdown"
+
+
+@api_router.get("/countdown")
+async def get_countdown():
+    doc = await db.settings.find_one({"_id": COUNTDOWN_DOC_ID})
+    if not doc:
+        return CountdownConfig().dict()
+    return {
+        "title": doc.get("title", "Next Update"),
+        "subtitle": doc.get("subtitle", ""),
+        "target_iso": doc.get("target_iso", ""),
+        "enabled": doc.get("enabled", True),
+    }
+
+
+@api_router.put("/admin/countdown")
+async def update_countdown(req: CountdownConfig, user: str = Depends(verify_admin)):
+    await db.settings.update_one(
+        {"_id": COUNTDOWN_DOC_ID},
+        {"$set": req.dict()},
+        upsert=True,
+    )
+    return req.dict()
 
 
 @api_router.post("/admin/login")

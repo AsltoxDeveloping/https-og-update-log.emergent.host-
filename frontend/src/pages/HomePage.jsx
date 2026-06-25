@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import { listBlogs } from "../lib/api";
 import { ArrowRight, Loader2, MessageCircle, Youtube, Users } from "lucide-react";
 import CoverImage from "../components/CoverImage";
+import CountdownTimer from "../components/CountdownTimer";
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_og-update-log/artifacts/vhgyur65_Screenshot%202026-06-20%2011.28.55%20PM.png";
 
@@ -50,6 +51,8 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-white dark:bg-zinc-950 transition-colors">
       <Navbar />
+
+      <CountdownTimer />
 
       {/* FEATURED LATEST UPDATE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 md:pt-14">
